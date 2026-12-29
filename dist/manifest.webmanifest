@@ -1,0 +1,25 @@
+{
+  "name": "জিয়া সাইবার ফোর্স - ZCF",
+  "short_name": "ZCF নেটওয়ার্ক",
+  "description": "ZCF সদস্য ব্যবস্থাপনা, পোস্ট স্কোরিং এবং নির্বাচন পোর্টাল",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f6ea",
+  "theme_color": "#0c5a1e",
+  "icons": [
+    {
+      "src": "/icons/zcf-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/zcf-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
