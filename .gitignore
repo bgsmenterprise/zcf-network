@@ -1,36 +1,7 @@
-
-# Dependencies
-
+# Dependencies / Node Modules
 node_modules/
 
-# Build files
-
-dist/
-
-build/
-
-# Environment variables
+# Environment variables / Secrets
 
 .env
-
-.env.*
-
-!.env.example
-
-# Logs
-
-*.log
-
-npm-debug.log*
-
-# Operating System
-
-.DS_Store
-
-Thumbs.db
-
-# Editor
-
-.vscode/
-
 

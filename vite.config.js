@@ -8,7 +8,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['zcf-logo.jpg', 'icons/zcf-192.png', 'icons/zcf-512.png', 'icons/zcf-192.svg', 'icons/zcf-512.svg'],
+      includeAssets: ['zcf-logo.jpg', 'favicon.ico', 'favicon.png', 'icons/zcf-192.png', 'icons/zcf-512.png'],
       manifest: {
         name: 'জিয়া সাইবার ফোর্স - ZCF',
         short_name: 'ZCF',

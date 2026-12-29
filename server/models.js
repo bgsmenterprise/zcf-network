@@ -12,7 +12,8 @@ const userSchema = new mongoose.Schema({
   union: { type: String, required: true },
   frontImage: { type: String, default: '' },
   backImage: { type: String, default: '' },
-  role: { type: String, enum: ['member', 'admin'], default: 'member' }
+  role: { type: String, enum: ['member', 'leader', 'admin'], default: 'member' },
+  status: { type: String, enum: ['অনুমোদিত', 'অপেক্ষমান'], default: 'অনুমোদিত' }
 }, { timestamps: true });
 
 const postSchema = new mongoose.Schema({
@@ -42,7 +43,14 @@ const voteSchema = new mongoose.Schema({
 
 voteSchema.index({ eid: 1, uid: 1 }, { unique: true });
 
+const noticeSchema = new mongoose.Schema({
+  title: { type: String, required: true, trim: true },
+  date: { type: String, required: true },
+  tag: { type: String, default: 'নোটিশ' }
+}, { timestamps: true });
+
 export const User = mongoose.model('User', userSchema);
 export const Post = mongoose.model('Post', postSchema);
 export const Election = mongoose.model('Election', electionSchema);
 export const Vote = mongoose.model('Vote', voteSchema);
+export const Notice = mongoose.model('Notice', noticeSchema);

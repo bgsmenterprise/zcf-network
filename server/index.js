@@ -7,7 +7,7 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { Election, Post, User, Vote } from './models.js';
+import { Election, Notice, Post, User, Vote } from './models.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -41,6 +41,25 @@ const adminAuth = (req, res, next) => {
 };
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+app.get('/api/notices', async (_req, res, next) => {
+  try {
+    const notices = await Notice.find().sort({ createdAt: -1 }).limit(20);
+    res.json({ notices });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/notices', auth, adminAuth, async (req, res, next) => {
+  try {
+    if (!req.body.title?.trim()) return res.status(400).json({ message: 'নোটিশের লেখা দিন' });
+    const notice = await Notice.create({
+      title: req.body.title.trim(),
+      date: req.body.date || new Date().toLocaleDateString('bn-BD'),
+      tag: req.body.tag || 'নোটিশ'
+    });
+    res.status(201).json({ notice });
+  } catch (error) { next(error); }
+});
 
 app.post('/api/auth/register', async (req, res, next) => {
   try {
